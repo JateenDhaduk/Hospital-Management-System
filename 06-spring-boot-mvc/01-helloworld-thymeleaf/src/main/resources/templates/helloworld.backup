@@ -1,0 +1,12 @@
+<!DOCTYE HTML>
+<html xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Thymelesf</title>
+    <!-- reference css file -->
+    <link rel="stylesheet"
+    th:href="@{/css/demo.css}"/>
+</head>
+<body>
+<p th:text=" 'time on the server is ' + ${theDate}" class="funny"/>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Student-Form</title>
+</head>
+<body>
+<h3>Student Registration Form</h3>
+
+<form th:action="@{processStudentForm}" th:object="${student}" method="POST">
+    First name:<input type="text" th:field="*{firstName}">
+    <br><br>
+    last name:<input type="text" th:field="*{lastName}">
+
+    <br><br>
+    Country:
+    <select th:field="*{country}">
+        <option value="Brazil">Brazil</option>
+        <option value="France">France</option>
+        <option value="Germany">Germany</option>
+        <option value="India">India</option>
+    </select>
+    <br><br>
+    Favorite Language:
+    <br>
+    <input type="radio" th:field="*{favoriteLanguage}" value="java"/> Java
+    <br>
+    <input type="radio" th:field="*{favoriteLanguage}" value="Python"/> Python
+    <br>
+    <input type="radio" th:field="*{favoriteLanguage}" value="C++"/> C++
+    <br><br>
+    Favorite Operating System:
+    <br>
+
+    <input type="checkbox" th:field="*{favoriteOperatingSystems}" value="Microsoft"/> Microsoft
+    <br>
+
+    <input type="checkbox" th:field="*{favoriteOperatingSystems}" value="Linux"/> Linux
+    <br>
+
+    <input type="checkbox" th:field="*{favoriteOperatingSystems}" value="MacOS"/> MacOS
+    <br><br>
+
+    <input type="submit" value="Submit"/>
+</form>
+</body>
+</html>
