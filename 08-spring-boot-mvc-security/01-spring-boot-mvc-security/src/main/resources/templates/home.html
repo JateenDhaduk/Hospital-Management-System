@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>CodeIndia Home</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<!-- 🔹 Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">CodeIndia</a>
+
+        <div class="d-flex">
+            <!-- Logout Button -->
+            <form th:action="@{/logout}" method="POST">
+                <button class="btn btn-danger">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+<div class="container mt-4">
+
+    <div class="card shadow p-3">
+
+        <h5>User Information</h5>
+
+        <p>
+            <strong>Username:</strong>
+            <span sec:authentication="principal.username"></span>
+        </p>
+
+        <p>
+            <strong>Role:</strong>
+            <span sec:authentication="principal.authorities"></span>
+        </p>
+
+    </div>
+
+</div>
+<div class="container mt-4" sec:authorize="hasAnyRole('MANAGER','ADMIN')">
+
+    <div class="card shadow p-3">
+
+        <h5>Navigation</h5>
+
+        <!-- Leader link (only for MANAGER role) -->
+        <div sec:authorize="hasRole('MANAGER')">
+            <a th:href="@{/leader}" class="btn btn-warning me-2">Leader Page</a>
+        </div>
+
+            <hr sec:authorize="hasRole('ADMIN')">
+
+        <!-- System link (only for ADMIN role) -->
+        <div sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/system}" class="btn btn-dark">Admin System Page</a>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 🔹 Hero Section -->
+<div class="container text-center mt-5">
+    <h1 class="display-4">Welcome to CodeIndia 🚀</h1>
+    <p class="lead mt-3">
+        Build. Learn. Grow with modern technology and real-world projects.
+    </p>
+
+    <a href="#" class="btn btn-primary btn-lg mt-3">Explore Services</a>
+</div>
+
+<!-- 🔹 Features Section -->
+<div class="container mt-5">
+    <div class="row text-center">
+
+        <div class="col-md-4">
+            <div class="card shadow p-3">
+                <h4>💻 Development</h4>
+                <p>We build scalable web and software solutions.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-3">
+                <h4>📊 Data & AI</h4>
+                <p>Smart solutions using AI and data analytics.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-3">
+                <h4>🔐 Security</h4>
+                <p>Secure systems with best industry practices.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- 🔹 Footer -->
+<footer class="bg-dark text-white text-center mt-5 p-3">
+    <p class="mb-0">© 2026 CodeIndia Company | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
