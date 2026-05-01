@@ -8,6 +8,7 @@ public class BackendApplication {
 
 	public static void main(String[] args) {
 		// 1. Initial configuration setup
+		// 2. Initializing Spring Boot framework
 		SpringApplication.run(BackendApplication.class, args);
 	}
 
