@@ -10,6 +10,7 @@ public class BackendApplication {
 		// 1. Initial configuration setup
 		// 2. Initializing Spring Boot framework
 		// 3. Starting the application context
+		// 4. Backend application is now running
 		SpringApplication.run(BackendApplication.class, args);
 	}
 
